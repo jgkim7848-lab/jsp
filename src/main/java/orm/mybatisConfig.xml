@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- mybatisConfig.xml -->
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+  <environments default="development">
+    <environment id="development">
+      <transactionManager type="JDBC"/>
+      <dataSource type="POOLED">
+        <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://Localhost:3306/jspdb"/>
+        <property name="username" value="jspUser"/>
+        <property name="password" value="mysql"/>
+      </dataSource>
+    </environment>
+  </environments>
+  <mappers>
+  <!-- mapper가 늘어날때마다 이거에도 1개씩 추가로 적어줘야됨. -->
+    <mapper resource="mapper/boardMapper.xml"/>
+    <mapper resource="mapper/userMapper.xml"/>
+    <mapper resource="mapper/commentMapper.xml"/>
+  </mappers>
+</configuration>
+
+
+
+<!-- https://mybatis.org/mybatis-3/ko/getting-started.html
+에서 
+"XML설정파일에서 지정하는 마이바티스의 핵심이 되는 설정은 트랜잭션을 제어하기 위한 TransactionManager과 함께 데이터베이스 Connection인스턴스를 가져오기 위한 DataSource 를 포함한다. 세부적인 설정은 조금 뒤에 보고 간단한 예제를 먼저보자."
+아래쪽 코드를 
+막 붙여도 원래는 되는데 X가 나오면서 오류가 나오는 이유는 
+window의 프리퍼런스에서
+xml wild web 검색하고 다운로드 관련 설정을 yes로 바꿔줘야한다.
+
+
+property에 셋팅했던거 넣어주면 됨.
+ -->

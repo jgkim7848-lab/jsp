@@ -1,0 +1,106 @@
+-- 2026-06-17
+-- DB생성2026
+
+--root 계정으로 생성
+-- jspdb / jspUser / mysql(비번
+
+
+-- jspUser로 접속해서
+-- board table 생성. 
+
+--
+create database jspdb;
+use mysql;
+create user 'jspUser'@'localhost' identified by 'mysql';
+grant all privileges on jspdb.* to 'jspUser'@'localhost';
+flush privileges;
+
+use jspdb;
+
+create table board(
+bno int not null auto_increment,
+title varchar(100) not null,
+writer varchar(100) not null,
+contents text,
+regdate datetime default now(),
+moddate datetime default now(),
+primary key(bno)
+
+);
+
+contents 니까 주의 할것. 아아아아아아왜애애ㅐ애그런일이이이이ㅣㅣ아아ㅏ
+
+
+===================================================================================
+-- 2026-06-19
+User table  생성
+id pw email phone regdate  moddate  lastlogin
+
+use jspdb;
+
+create table user(
+id varchar(100) not null,
+pw varchar(100) not null,
+email varchar(100) not null,
+phone varchar(100),
+regdate datetime default now(),
+lastlogin datetime default now(),
+primary key(id)
+);
+
+
+
+===========================================
+6월23일자
+lib에 json simple 1.1.1 추가
+
+하나의 게시글에 여러 댓글이 달리는 1대 다 관계....테이블 분리해야겠지?
+댓글 테이블을 별도로 구성.
+
+댓글 테이블에 담기는 정보란??? 하나의 게시글에 댓글이 달리는거니까
+부모되는 게시글....의 번호가 필요.
++댓글 관련 정보.
+
+comment 테이블 생성.
+게시글번호 bno
+댓글번호 cno
+댓글작성자 writer
+댓글내용contents
+댓글등록일 regdate
+
+create table comment(
+cno int not null auto_increment,
+bno int not null,
+writer varchar(100) not null,
+contents varchar(1000) not null,
+regdate datetime default now(),
+primary key(cno)
+);
+
+
+
+======================================================
+06/24
+imagefile 칼럼추가
+alter table board add imagefile varchar(500);
+
+//서버 켜져있는채로 db에 뭔가 컨트롤이나 등록같은건 안됨. alter drop transaction 이런 db 자체를 건드는건 못하게 되있음.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
